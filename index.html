@@ -2,7 +2,7 @@
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
-<!-- iPad 9 橫向最佳化，支援動態縮放與彈性適應 -->
+<!-- 針對長 20.5cm x 高 13.5cm 橫向全屏最佳化 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.5, maximum-scale=3.0">
 <title>活動購物預算自動計算程式</title>
 <!-- Tailwind CSS CDN -->
@@ -16,9 +16,9 @@
 * {
   box-sizing: border-box;
 }
-/* 根字體依照螢幕寬度與高度動態縮放 (Fluid Typography) - 放大 1.3 倍 */
+/* 根字體依照 20.5cm x 13.5cm 視埠比例動態縮放 */
 html {
-  font-size: clamp(14.3px, 1.56vw, 20.8px);
+  font-size: clamp(13px, 1.55vw, 20px);
 }
 html, body {
   height: 100vh;
@@ -27,24 +27,25 @@ html, body {
   font-family: 'Zen Maru Gothic', 'M PLUS Rounded 1c', sans-serif;
   background-color: #f0fdf4;
   background-image: radial-gradient(#cbd5e1 2px, transparent 2px);
-  background-size: 24px 24px;
+  background-size: 20px 20px;
   margin: 0;
   padding: 0;
 }
-/* 視埠動態比例字級類別 - 放大 1.3 倍 */
-.text-fluid-xs { font-size: clamp(0.845rem, 1.105vw, 1.04rem); }
-.text-fluid-sm { font-size: clamp(0.975rem, 1.3vw, 1.17rem); }
-.text-fluid-base { font-size: clamp(1.105rem, 1.495vw, 1.365rem); }
-.text-fluid-lg { font-size: clamp(1.3rem, 1.755vw, 1.69rem); }
+/* 視埠動態比例字級類別 */
+.text-fluid-xs { font-size: clamp(0.82rem, 1.08vw, 1.02rem); }
+.text-fluid-sm { font-size: clamp(0.95rem, 1.25vw, 1.15rem); }
+.text-fluid-base { font-size: clamp(1.08rem, 1.45vw, 1.32rem); }
+.text-fluid-lg { font-size: clamp(1.25rem, 1.7vw, 1.6rem); }
+
 .kids-card {
-  border: clamp(2px, 0.25vw, 3px) solid #1e293b;
-  box-shadow: clamp(2px, 0.3vw, 4px) clamp(2px, 0.3vw, 4px) 0px #1e293b;
-  border-radius: clamp(0.75rem, 1vw, 1.25rem);
+  border: clamp(2px, 0.22vw, 3px) solid #1e293b;
+  box-shadow: clamp(2px, 0.25vw, 3.5px) clamp(2px, 0.25vw, 3.5px) 0px #1e293b;
+  border-radius: clamp(0.65rem, 0.9vw, 1.1rem);
 }
  
 .kids-btn {
-  border: clamp(1.5px, 0.2vw, 2.5px) solid #1e293b;
-  box-shadow: clamp(1.5px, 0.2vw, 2.5px) clamp(1.5px, 0.2vw, 2.5px) 0px #1e293b;
+  border: clamp(1.5px, 0.18vw, 2.5px) solid #1e293b;
+  box-shadow: clamp(1.5px, 0.18vw, 2.5px) clamp(1.5px, 0.18vw, 2.5px) 0px #1e293b;
   transition: all 0.1s ease;
 }
  
@@ -54,16 +55,17 @@ html, body {
 }
  
 .kids-input {
-  border: clamp(1.5px, 0.2vw, 2px) solid #94a3b8;
-  border-radius: clamp(0.4rem, 0.6vw, 0.65rem);
+  border: clamp(1.5px, 0.18vw, 2px) solid #94a3b8;
+  border-radius: clamp(0.35rem, 0.55vw, 0.6rem);
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
  
 .kids-input:focus {
   border-color: #2563eb;
-  box-shadow: 0 0 0 clamp(2px, 0.3vw, 4px) rgba(37, 99, 235, 0.2);
+  box-shadow: 0 0 0 clamp(2px, 0.25vw, 3px) rgba(37, 99, 235, 0.2);
 }
+
 /* 自訂內部區域動態捲動條 */
 ::-webkit-scrollbar {
   width: 5px;
@@ -80,53 +82,53 @@ html, body {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
-/* 公式區：允許向下滾動檢視全部內容，高度約 1.5 倍 */
+
+/* 公式區：允許向下滾動檢視全部內容 */
 #detailedFormulaDisplay {
   overflow-y: auto;
-  line-height: 1.35;
-  min-height: calc(1.35em * 2 * 1.4);
-  max-height: calc(1.35em * 2 * 1.4);
+  line-height: 1.3;
+  min-height: calc(1.3em * 2.3);
+  max-height: calc(1.3em * 2.5);
 }
+
 /* 輸入表單自動縮放時的過渡 */
 #itemForm {
-  transition: font-size 0.15s ease;
+  transition: font-size 0.12s ease;
 }
  
-/* ========== 整頁自動縮放容器 ========== */
+/* ========== 整頁全屏自動縮放容器（針對 20.5cm x 13.5cm 用盡比例） ========== */
 #scaleWrapper {
   transform-origin: top left;
-  transition: transform 0.15s ease;
+  transition: transform 0.12s ease;
   width: 100%;
   height: 100%;
 }
 </style>
 </head>
-<body class="p-1 md:p-1.5 text-slate-800 select-none flex flex-col h-screen overflow-hidden">
-<div id="scaleWrapper" class="max-w-[1600px] w-full mx-auto flex flex-col h-full space-y-1 md:space-y-1.5 min-h-0">
+<body class="p-1 text-slate-800 select-none flex flex-col h-screen w-screen overflow-hidden">
+<div id="scaleWrapper" class="w-full h-full flex flex-col space-y-1 min-h-0">
  
 <!-- ================= 頂部頁頭與控制區 ================= -->
-<header class="kids-card bg-amber-300 px-2 py-1 flex-shrink-0">
-<div class="flex items-center justify-between gap-1.5 flex-wrap sm:flex-nowrap">
+<header class="kids-card bg-amber-300 px-2 py-0.5 flex-shrink-0">
+<div class="flex items-center justify-between gap-1.5 flex-nowrap">
 <!-- 標題與 Icon -->
-<div class="flex items-center space-x-1.5">
-<div class="bg-white px-1.5 py-0.5 rounded-xl border-2 border-slate-800 shadow-sm text-fluid-lg">
+<div class="flex items-center space-x-1.5 min-w-0">
+<div class="bg-white px-1.5 py-0.5 rounded-xl border-2 border-slate-800 shadow-sm text-fluid-base shrink-0">
 🛒
 </div>
-<div>
-<h1 class="text-fluid-base font-black text-slate-900 tracking-wide leading-tight">
+<h1 class="text-fluid-base font-black text-slate-900 tracking-wide leading-tight truncate">
 活動購物預算自動計算程式
 </h1>
 </div>
-</div>
 <!-- 預算與活動人數輸入區域（預設留空） -->
-<div class="flex items-center gap-1.5 flex-wrap">
+<div class="flex items-center gap-1.5 shrink-0">
 <!-- 預算輸入 -->
 <div class="flex items-center space-x-1 bg-emerald-100 border-2 border-emerald-400 px-1.5 py-0.5 rounded-xl">
 <label for="totalBudget" class="text-fluid-xs font-black text-emerald-950 flex items-center gap-1 shrink-0">
 <i class="fa-solid fa-wallet text-emerald-600"></i> 預算($)：
 </label>
 <input type="number" id="totalBudget" min="0" value="" placeholder="0" step="0.1"
-class="w-18 text-center text-fluid-xs font-extrabold text-emerald-700 kids-input bg-white py-0.5"
+class="w-16 text-center text-fluid-xs font-extrabold text-emerald-700 kids-input bg-white py-0.5"
 oninput="render()">
 </div>
 <!-- 人數輸入 -->
@@ -142,11 +144,12 @@ oninput="render()">
 </div>
 </div>
 </header>
+
 <!-- ================= 主要兩欄 Layout (左 1/5 比例, 右 4/5 比例) ================= -->
-<main class="grid grid-cols-1 md:grid-cols-5 gap-1 md:gap-1.5 flex-1 min-h-0 overflow-hidden">
+<main class="grid grid-cols-5 gap-1 flex-1 min-h-0 overflow-hidden">
  
 <!-- ================= 左欄：輸入購物資料 ================= -->
-<section class="md:col-span-1 flex flex-col h-full min-h-0">
+<section class="col-span-1 flex flex-col h-full min-h-0">
 <div class="kids-card bg-white p-1.5 flex flex-col h-full justify-between overflow-hidden">
  
 <div class="flex items-center justify-between border-b-2 border-amber-200 pb-0.5 flex-shrink-0">
@@ -157,7 +160,8 @@ oninput="render()">
 新增模式
 </span>
 </div>
-<!-- 表單：移除 overflow-y-auto，改由 JS 自動縮放字級以完整顯示 -->
+
+<!-- 表單：由 JS 自動縮放字級以完整顯示於 13.5cm 高度內 -->
 <form id="itemForm" onsubmit="handleFormSubmit(event)" class="flex-1 flex flex-col justify-between py-0.5 space-y-0.5 text-fluid-xs min-h-0">
 <input type="hidden" id="editingId" value="">
 <!-- 類別選單 -->
@@ -180,7 +184,7 @@ oninput="render()">
 <input type="text" id="itemName" placeholder="例如：珍珍薯片" required
 class="w-full p-0.5 text-fluid-xs font-bold kids-input">
 </div>
-<!-- 包裝件數：預設空白、必填；「每包」與數字隔疏、靠左 -->
+<!-- 包裝件數 -->
 <div class="flex flex-col space-y-0.5">
 <label class="font-extrabold text-slate-700">
 包裝件數 <span class="text-rose-500">*</span>：
@@ -192,7 +196,7 @@ class="w-full pl-11 pr-6 p-0.5 text-fluid-xs font-bold kids-input text-left">
 <span class="absolute right-1.5 text-fluid-xs font-bold text-slate-400 pointer-events-none">件</span>
 </div>
 </div>
-<!-- 單售價與購買數量：支援 1 位小數 -->
+<!-- 單價與購買數量 -->
 <div class="grid grid-cols-2 gap-1">
 <div class="flex flex-col space-y-0.5">
 <label class="font-extrabold text-slate-700 truncate">
@@ -233,16 +237,16 @@ class="w-full pl-1 pr-5 p-0.5 text-fluid-xs font-bold kids-input bg-amber-50/70 
 </div>
 </div>
 <!-- 單項總價預覽 -->
-<div class="bg-indigo-50 border border-indigo-200 rounded-lg p-0.5 flex justify-between items-center my-0.5 shrink-0">
+<div class="bg-indigo-50 border border-indigo-200 rounded-lg px-1.5 py-0.5 flex justify-between items-center shrink-0">
 <span class="font-bold text-indigo-900 flex items-center gap-0.5">
 <i class="fa-solid fa-calculator text-indigo-500"></i> 單項預覽:
 </span>
 <span class="font-black text-indigo-600 text-fluid-sm" id="formSubtotalDisplay">$ 0</span>
 </div>
-<!-- 按鈕區：主按鈕兼任加入／儲存修改 -->
-<div class="flex flex-col space-y-0.5 flex-shrink-0 pt-0.5">
+<!-- 按鈕區 -->
+<div class="flex flex-col space-y-0.5 flex-shrink-0">
 <button type="submit" id="addBtn"
-class="kids-btn bg-emerald-400 hover:bg-emerald-500 text-slate-900 font-extrabold py-1 rounded-lg flex items-center justify-center gap-1 text-fluid-xs">
+class="kids-btn bg-emerald-400 hover:bg-emerald-500 text-slate-900 font-extrabold py-0.5 rounded-lg flex items-center justify-center gap-1 text-fluid-xs">
 <i class="fa-solid fa-plus"></i> <span id="addBtnText">加入購物清單</span>
 </button>
 <button type="button" onclick="clearForm()"
@@ -253,9 +257,10 @@ class="kids-btn bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold py
 </form>
 </div>
 </section>
+
 <!-- ================= 右欄：已輸入購物清單 ================= -->
-<section class="md:col-span-4 flex flex-col h-full min-h-0">
-<div class="kids-card bg-white p-1.5 md:p-2 flex-1 flex flex-col min-h-0 space-y-1">
+<section class="col-span-4 flex flex-col h-full min-h-0">
+<div class="kids-card bg-white p-1.5 flex-1 flex flex-col min-h-0 space-y-1">
 <div class="flex items-center justify-between border-b-2 border-sky-200 pb-0.5 flex-shrink-0">
 <h2 class="text-fluid-base font-black text-sky-700 flex items-center gap-1.5">
 <i class="fa-solid fa-clipboard-list"></i> 已輸入購物清單
@@ -264,42 +269,44 @@ class="kids-btn bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold py
 依類別分組排列
 </span>
 </div>
-<div class="flex-1 overflow-y-auto min-h-0 pr-0.5 space-y-1.5" id="categoryContainers">
+<div class="flex-1 overflow-y-auto min-h-0 pr-0.5 space-y-1" id="categoryContainers">
 <!-- JS 動態繪製內容 -->
 </div>
 </div>
 </section>
 </main>
-<!-- ================= 下方：公式區加高 1.5 倍，摘要格同步縮短 ================= -->
-<footer class="kids-card bg-amber-100 p-1 md:p-1.5 flex-shrink-0 flex flex-col space-y-0.5 min-h-0">
-<!-- 1. 詳細算式列（高度約 1.5 倍，可滾動） -->
-<div class="bg-white px-1.5 py-1 rounded-xl border-2 border-amber-300 space-y-0.5 shadow-sm flex-1 min-h-0 flex flex-col">
+
+<!-- ================= 下方：公式區與兩格摘要 ================= -->
+<footer class="kids-card bg-amber-100 p-1 flex-shrink-0 flex flex-col space-y-0.5 min-h-0">
+<!-- 1. 詳細算式列 -->
+<div class="bg-white px-1.5 py-0.5 rounded-xl border-2 border-amber-300 space-y-0.5 shadow-sm flex-1 min-h-0 flex flex-col">
 <div class="text-fluid-xs font-black text-slate-600 flex items-center justify-between flex-shrink-0">
 <span><i class="fa-solid fa-calculator text-amber-600 mr-1"></i>已勾選項目的詳細組合算式：</span>
-<span class="text-slate-400 font-normal text-fluid-xs"></span>
 </div>
-<div id="detailedFormulaDisplay" class="text-fluid-xs font-extrabold text-slate-800 break-words leading-tight bg-amber-50/70 px-1 py-1 rounded-lg border border-amber-200 flex-1 min-h-0 overflow-y-auto">
+<div id="detailedFormulaDisplay" class="text-fluid-xs font-extrabold text-slate-800 break-words leading-tight bg-amber-50/70 px-1.5 py-0.5 rounded-lg border border-amber-200 flex-1 min-h-0 overflow-y-auto">
 <!-- JS 動態寫入內容 -->
 </div>
 </div>
 <!-- 2. 兩格摘要 -->
 <div class="grid grid-cols-2 gap-1 flex-none">
-<div class="bg-white px-1 py-0 rounded-md border-2 border-amber-300 flex flex-row items-center justify-center gap-0.5 min-h-0">
+<div class="bg-white px-1.5 py-0.5 rounded-md border-2 border-amber-300 flex flex-row items-center justify-center gap-1 min-h-0">
 <span class="text-fluid-xs font-bold text-slate-600 shrink-0">勾選總支出：</span>
 <span id="summaryTotalSpent" class="text-fluid-sm font-black text-indigo-600 leading-none">$ 0</span>
 </div>
-<div id="remainingCard" class="bg-emerald-100 px-1 py-0 rounded-md border-2 border-emerald-400 flex flex-row items-center justify-center gap-0.5 transition-colors duration-300 min-h-0">
+<div id="remainingCard" class="bg-emerald-100 px-1.5 py-0.5 rounded-md border-2 border-emerald-400 flex flex-row items-center justify-center gap-1 transition-colors duration-300 min-h-0">
 <span class="text-fluid-xs font-bold text-slate-700 shrink-0" id="remainingLabel">剩餘預算：</span>
 <span id="summaryRemaining" class="text-fluid-sm font-black text-emerald-700 leading-none">+$ 0</span>
 </div>
 </div>
 </footer>
 </div>
+
 <!-- 自訂通知訊息 Toast -->
 <div id="toast" class="fixed bottom-4 right-4 bg-slate-900 text-white font-bold px-4 py-2 rounded-xl shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none flex items-center gap-2 z-50 border-2 border-amber-400 text-fluid-xs">
 <i class="fa-solid fa-bell text-amber-400 text-fluid-sm"></i>
 <span id="toastMsg">訊息通知</span>
 </div>
+
 <script>
 // 預設購物資料
 let items = [];
@@ -311,38 +318,45 @@ let promoManuallyEdited = false;
 const DEFAULT_VISIBLE_CATEGORIES = ['薯片類', '朱古力類', '可樂類'];
 // 所有支援的類別清單
 const ALL_CATEGORIES = ['薯片類', '朱古力類', '可樂類', '其他'];
- 
-// ========== 整頁自動縮放核心邏輯（針對 iPad 9 橫向優化） ==========
+
+// 目標基準比例：長 20.5cm × 高 13.5cm（比率約 1.5185 : 1）
+const TARGET_RATIO = 20.5 / 13.5;
+
+// ========== 整頁用盡全屏比例核心邏輯（長 20.5cm x 高 13.5cm） ==========
 function autoScalePage() {
   const wrapper = document.getElementById('scaleWrapper');
   if (!wrapper) return;
- 
+
+  // 先重設為 100% 測量真實尺寸
   wrapper.style.transform = 'scale(1)';
   wrapper.style.width = '100%';
   wrapper.style.height = '100%';
- 
+
   const bodyStyle = getComputedStyle(document.body);
   const padX = (parseFloat(bodyStyle.paddingLeft) || 0) + (parseFloat(bodyStyle.paddingRight) || 0);
   const padY = (parseFloat(bodyStyle.paddingTop) || 0) + (parseFloat(bodyStyle.paddingBottom) || 0);
- 
+
   const availableWidth = window.innerWidth - padX;
   const availableHeight = window.innerHeight - padY;
- 
+
+  if (availableWidth <= 0 || availableHeight <= 0) return;
+
   const contentWidth = wrapper.scrollWidth;
   const contentHeight = wrapper.scrollHeight;
- 
-  let scale = Math.min(
-    availableWidth / contentWidth,
-    availableHeight / contentHeight,
-    1
-  );
- 
-  const minScale = 0.52;
-  if (scale < minScale) scale = minScale;
- 
+
+  // 計算填滿整個可視螢幕的縮放倍率（用盡長寬空間，不留多餘白邊）
+  const scaleX = availableWidth / contentWidth;
+  const scaleY = availableHeight / contentHeight;
+  let scale = Math.min(scaleX, scaleY);
+
+  // 若內容小於可視區域，允許適當放大以用盡 20.5cm x 13.5cm 屏幕
+  const minScale = 0.5;
+  const maxScale = 1.6;
+  scale = Math.max(minScale, Math.min(maxScale, scale));
+
   wrapper.style.transform = `scale(${scale})`;
-  wrapper.style.width = (100 / scale) + '%';
-  wrapper.style.height = (100 / scale) + '%';
+  wrapper.style.width = (availableWidth / scale) + 'px';
+  wrapper.style.height = (availableHeight / scale) + 'px';
 }
  
 // 格式化數字顯示（消除浮點數誤差並保留小數點後有效位數）
@@ -363,7 +377,6 @@ function calculateItemSubtotal(unitPrice, qty, promoPrice, promoCount) {
   
   if (q <= 0) return 0;
   
-  // 若包數為 1 或無優惠包數，直接按優惠價/單價計算
   if (count <= 1) {
     return parseFloat((q * (count === 1 ? pPrice : p)).toFixed(6));
   }
@@ -398,7 +411,6 @@ function handlePromoManualEdit() {
   const promoPriceVal = document.getElementById('itemPromoPrice').value;
   const promoCountVal = document.getElementById('itemPromoCount').value;
 
-  // 若兩格都被清空，恢復自動連動單價狀態
   if (promoPriceVal === '' && promoCountVal === '') {
     promoManuallyEdited = false;
   } else {
@@ -406,20 +418,25 @@ function handlePromoManualEdit() {
   }
   calculateFormSubtotal();
 }
+
+// 統一執行全屏自適應排版
+function syncLayout() {
+  autoScalePage();
+  fitFormContent();
+  fitFormulaToTwoLines();
+}
  
 // 頁面初始化
 window.onload = function() {
   calculateFormSubtotal();
   render();
-  fitFormContent();
-  setTimeout(autoScalePage, 80);
-  setTimeout(autoScalePage, 200);
+  syncLayout();
+  setTimeout(syncLayout, 60);
+  setTimeout(syncLayout, 180);
 };
  
-window.addEventListener('resize', function() {
-  fitFormContent();
-  autoScalePage();
-});
+window.addEventListener('resize', syncLayout);
+window.addEventListener('orientationchange', () => setTimeout(syncLayout, 100));
  
 function showToast(msg) {
   const toast = document.getElementById('toast');
@@ -574,10 +591,7 @@ function clearForm() {
   addBtn.querySelector('i').className = 'fa-solid fa-plus';
  
   calculateFormSubtotal();
-  requestAnimationFrame(() => {
-    fitFormContent();
-    autoScalePage();
-  });
+  requestAnimationFrame(syncLayout);
 }
  
 function prepareEdit(id) {
@@ -592,7 +606,6 @@ function prepareEdit(id) {
   document.getElementById('itemPromoPrice').value = item.promoPrice;
   document.getElementById('itemPromoCount').value = item.promoCount;
 
-  // 若優惠價與單價不同，或優惠包數大於 1，視為自訂優惠
   promoManuallyEdited = (item.promoPrice !== item.price || item.promoCount > 1);
 
   document.getElementById('modeBadge').textContent = '修改模式';
@@ -606,10 +619,7 @@ function prepareEdit(id) {
  
   calculateFormSubtotal();
   showToast(`正在編輯：「${item.name}」`);
-  requestAnimationFrame(() => {
-    fitFormContent();
-    autoScalePage();
-  });
+  requestAnimationFrame(syncLayout);
 }
  
 function deleteItem(id) {
@@ -638,7 +648,7 @@ function fitFormulaToTwoLines() {
   el.style.fontSize = '';
   if (el.querySelector('.text-slate-400')) return;
   const computed = getComputedStyle(el);
-  const lineHeight = parseFloat(computed.lineHeight) || (parseFloat(computed.fontSize) * 1.35);
+  const lineHeight = parseFloat(computed.lineHeight) || (parseFloat(computed.fontSize) * 1.3);
   const maxHeight = lineHeight * 2 + 2;
   let fontSize = parseFloat(computed.fontSize);
   const minFontSize = 9;
@@ -781,21 +791,17 @@ class="kids-btn bg-rose-200 hover:bg-rose-300 text-rose-900 px-1.5 py-0.5 rounde
   const summaryRemaining = document.getElementById('summaryRemaining');
   const remainingLabel = document.getElementById('remainingLabel');
   if (remaining >= 0) {
-    remainingCard.className = 'bg-emerald-100 px-1 py-0 rounded-md border-2 border-emerald-400 flex flex-row items-center justify-center gap-0.5 transition-colors duration-300 min-h-0';
+    remainingCard.className = 'bg-emerald-100 px-1.5 py-0.5 rounded-md border-2 border-emerald-400 flex flex-row items-center justify-center gap-1 transition-colors duration-300 min-h-0';
     remainingLabel.textContent = '剩餘預算：';
     summaryRemaining.className = 'text-fluid-sm font-black text-emerald-700 leading-none';
     summaryRemaining.textContent = `+$ ${formatRealNumber(remaining)}`;
   } else {
-    remainingCard.className = 'bg-rose-100 px-1 py-0 rounded-md border-2 border-rose-400 flex flex-row items-center justify-center gap-0.5 transition-colors duration-300 min-h-0';
+    remainingCard.className = 'bg-rose-100 px-1.5 py-0.5 rounded-md border-2 border-rose-400 flex flex-row items-center justify-center gap-1 transition-colors duration-300 min-h-0';
     remainingLabel.textContent = '超支金額：';
     summaryRemaining.className = 'text-fluid-sm font-black text-rose-600 leading-none';
     summaryRemaining.textContent = `-$ ${formatRealNumber(Math.abs(remaining))} (超支)`;
   }
-  requestAnimationFrame(() => {
-    fitFormulaToTwoLines();
-    fitFormContent();
-    autoScalePage();
-  });
+  requestAnimationFrame(syncLayout);
 }
 </script>
 </body>
